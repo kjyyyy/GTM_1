@@ -244,6 +244,32 @@ This repo is intentionally small and sharp. **Built in v1:** core engine, ATS co
 
 ---
 
+## Live demo & embeddable widget
+
+The deployed app ships a public demo so anyone can try the engine without an API key:
+
+- **Demo page** at `/` — enter a domain, see live signals + tech stack + evidence.
+- **Public proxy** `POST /api/demo` — keyless. The server holds the API key and the
+  LLM/Upstash credentials; requests are rate-limited per IP and cached. CORS-enabled
+  so the widget can call it from allowed origins.
+- **Embeddable widget** at `/widget.js` — drop it on any site:
+
+```html
+<script src="https://YOUR-DEPLOYMENT/widget.js" data-domain="acme.com"></script>
+```
+
+Optional attributes: `data-domain` (prefill) and `data-target="#css-selector"` (mount
+point). The widget renders in an isolated Shadow DOM and calls `/api/demo` on the
+origin it was served from.
+
+Demo-specific env vars (see [.env.example](.env.example)): `DEMO_RATE_LIMIT_MAX`,
+`DEMO_RATE_LIMIT_WINDOW_MS`, and `DEMO_ALLOWED_ORIGINS` (comma-separated; `*` = any).
+For cost/abuse control on a public demo, set the `UPSTASH_REDIS_REST_*` vars so repeated
+lookups are served from cache.
+
+> Note: the JSON API (`/api/analyze`, key-protected) and the public demo (`/api/demo`,
+> keyless) share the same engine. The demo UI is a layer on top of the v1 API surface.
+
 ## Deploying to Vercel
 
 The repo root is the Next.js app, so import the GitHub repo into Vercel and deploy
