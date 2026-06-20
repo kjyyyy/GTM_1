@@ -1,0 +1,13 @@
+---
+description: Test requirements. No merge without tests.
+globs: ["**/*.ts"]
+---
+- Vitest. Every connector, interpreter, and the engine has unit tests.
+- HTTP is mocked with fixtures (no live network in tests). LLM calls are mocked
+  with a fake LlmClient — never hit a real model in tests.
+- Required invariant test: any SignalReport the engine produces MUST pass
+  `SignalReport.parse(...)`.
+- Cover the unhappy paths: 404/empty source, malformed payload, one source failing
+  (-> partial report), confidence below taxonomy minimum (-> dropped).
+- A new Source is not "done" until it has: a fixture, a parse-success test, and an
+  empty/404 test.

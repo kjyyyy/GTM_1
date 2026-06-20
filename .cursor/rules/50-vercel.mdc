@@ -1,0 +1,10 @@
+---
+description: Vercel / runtime constraints.
+globs: ["apps/api/**"]
+---
+- API handlers are synchronous request/response and must return within seconds.
+- No long-running loops or batch work inside a handler. Batch = Cron/Workflows
+  (a LATER milestone), calling the SAME engine.
+- Stream nothing unless required; this is a JSON API.
+- No headless browser, no native binaries that need Chromium.
+- Read config from env; assume edge/node serverless with ephemeral filesystem.

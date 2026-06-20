@@ -1,0 +1,15 @@
+---
+description: Project mission and global guardrails. Always loaded.
+alwaysApply: true
+---
+# Mission
+Given a company domain, collect public data from pluggable Sources and return a
+normalized, evidence-backed SignalReport as JSON, in real time. A developer
+primitive, not a platform: composable, self-hostable, BYO-keys, transparent.
+
+# Always true
+- TypeScript strict. No `any`, no `@ts-ignore`, no non-null `!` to dodge types.
+- Zod validates every boundary; the final output MUST parse as `SignalReport`.
+- Every Signal MUST include non-empty `evidence` with a real source URL.
+- BYO secrets via env only. Never hardcode, log, or commit a secret.
+- If a request conflicts with BUILD.md, STOP and ask — do not improvise scope.

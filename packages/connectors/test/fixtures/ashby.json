@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "title": "RevOps Manager",
+      "location": "Remote",
+      "department": "Revenue Operations",
+      "team": "GTM",
+      "descriptionPlain": "Lead our RevOps function as we build out the GTM team and tooling.",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/rev-1"
+    }
+  ]
+}

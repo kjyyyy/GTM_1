@@ -1,0 +1,58 @@
+[
+  {
+    "name": "HubSpot",
+    "category": "marketing",
+    "script": ["js\\.hs-scripts\\.com", "js\\.hsforms\\.net", "js\\.hubspot\\.com"]
+  },
+  {
+    "name": "Marketo",
+    "category": "marketing",
+    "script": ["munchkin\\.marketo\\.net"]
+  },
+  {
+    "name": "Google Analytics",
+    "category": "analytics",
+    "script": ["google-analytics\\.com/analytics\\.js", "googletagmanager\\.com/gtag/js"]
+  },
+  {
+    "name": "Segment",
+    "category": "analytics",
+    "script": ["cdn\\.segment\\.com/analytics"]
+  },
+  {
+    "name": "Intercom",
+    "category": "support",
+    "script": ["widget\\.intercom\\.io", "intercomSettings"]
+  },
+  {
+    "name": "Drift",
+    "category": "support",
+    "script": ["js\\.driftt\\.com", "js\\.drift\\.com"]
+  },
+  {
+    "name": "Shopify",
+    "category": "ecommerce",
+    "header": { "x-shopify-stage": ".+" },
+    "html": ["cdn\\.shopify\\.com"]
+  },
+  {
+    "name": "Webflow",
+    "category": "cms",
+    "html": ["assets\\.website-files\\.com", "content=\"Webflow\""]
+  },
+  {
+    "name": "WordPress",
+    "category": "cms",
+    "html": ["/wp-content/", "/wp-includes/"]
+  },
+  {
+    "name": "Cloudflare",
+    "category": "cdn",
+    "header": { "server": "cloudflare" }
+  },
+  {
+    "name": "Vercel",
+    "category": "hosting",
+    "header": { "server": "Vercel", "x-vercel-id": ".+" }
+  }
+]

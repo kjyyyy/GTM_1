@@ -1,0 +1,9 @@
+---
+description: TypeScript conventions.
+globs: ["**/*.ts", "**/*.tsx"]
+---
+- Export types via `import type`. Prefer `interface` for object contracts.
+- All public functions have explicit return types.
+- Parse, don't assume: validate unknown data with Zod before use.
+- No default exports in packages/core (named exports only).
+- Errors are typed; never `catch (e)` and swallow — log to ConnectorError or rethrow.

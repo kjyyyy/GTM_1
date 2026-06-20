@@ -1,0 +1,16 @@
+---
+description: Hard scope guard. Read before adding anything new.
+alwaysApply: true
+---
+BUILD ONLY (v1): core engine, ATS connectors (Greenhouse/Lever/Ashby), pure-HTTP
+tech-stack detector, one firmographic STUB, and the REST API. Full tests.
+
+DO NOT BUILD in v1 (stop and flag if a task implies these):
+- Any UI, widget, or dashboard.
+- Transcription / audio / video / personalization features.
+- Real firmographic scraping or reselling a paid data provider.
+- n8n node, Clay integration, MCP server (stub the adapter boundary only).
+- Auth/billing beyond an API-key check; CRM-specific integrations.
+
+If asked to add scope, respond: "This is outside v1 scope per 60-scope-guard.
+Confirm you want to expand scope and which milestone it belongs to."

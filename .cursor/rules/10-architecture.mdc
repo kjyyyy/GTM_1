@@ -1,0 +1,13 @@
+---
+description: Module boundaries and the plugin pattern.
+alwaysApply: true
+---
+- Data flow is one direction: Source.collect -> RawRecord[] -> Interpreter ->
+  Signal[]/TechStackEntry[] -> Engine assembles SignalReport.
+- API routes NEVER call a data source or external API directly. They call the
+  engine only.
+- New data source = new `Source` implementation registered in the registry.
+  Do not special-case sources inside the engine.
+- The engine must be transport-agnostic and have zero Next.js imports.
+- Partial failure is normal: a failing source becomes ConnectorError{fatal:false};
+  the run still returns a report. Only true bugs throw.

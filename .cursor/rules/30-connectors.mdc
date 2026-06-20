@@ -1,0 +1,12 @@
+---
+description: Rules for data-source connectors.
+globs: ["packages/connectors/**"]
+---
+- Each connector implements `Source` and lives in its own folder with a fixture.
+- Use ONLY public, documented endpoints (Greenhouse job board JSON, Lever postings
+  API, Ashby public API). No auth-walled scraping. No LinkedIn.
+- "Not found" / empty / 404 returns `[]`, never throws.
+- Network timeouts via the injected AbortSignal; default 5s per source.
+- Tech-stack detection is PURE HTTP: fetch HTML + response headers, match against
+  the fingerprint JSON. NEVER import Playwright/Puppeteer/Chromium.
+- Use `ctx.fetch`, never global fetch directly (so tests can mock it).

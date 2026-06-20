@@ -1,0 +1,23 @@
+{
+  "jobs": [
+    {
+      "id": 1001,
+      "title": "Sales Development Representative (SDR)",
+      "absolute_url": "https://boards.greenhouse.io/acme/jobs/1001",
+      "updated_at": "2026-01-10T12:00:00Z",
+      "location": { "name": "Remote - US" },
+      "departments": [{ "name": "Sales" }],
+      "content": "&lt;p&gt;We are hiring 3 SDRs to scale our GTM motion.&lt;/p&gt;"
+    },
+    {
+      "id": 1002,
+      "title": "Staff Backend Engineer",
+      "absolute_url": "https://boards.greenhouse.io/acme/jobs/1002",
+      "updated_at": "2026-01-09T12:00:00Z",
+      "location": { "name": "New York, NY" },
+      "departments": [{ "name": "Engineering" }],
+      "content": "&lt;p&gt;Join our platform team &amp; build scalable services.&lt;/p&gt;"
+    }
+  ],
+  "meta": { "total": 2 }
+}
