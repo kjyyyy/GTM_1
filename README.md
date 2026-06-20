@@ -46,19 +46,24 @@ flowchart LR
 
 ---
 
-## Monorepo layout
+## Layout
+
+The repo root **is** the deployable Next.js (App Router) app, so Vercel deploys it
+with zero config (no Root Directory setting needed). Core logic lives in workspace
+packages that the app transpiles.
 
 ```
+app/                   # Next.js App Router: /, /api/analyze, /api/health
+lib/                   # API-key auth, rate limit, LLM client, engine wiring, Upstash cache
 packages/core/         # engine, plugin interfaces, types, taxonomy, cache (zero transport deps)
 packages/connectors/   # Greenhouse / Lever / Ashby + pure-HTTP tech-stack + firmographic stub
-apps/api/              # Next.js (App Router) REST API for Vercel
 ```
 
 | Package | Purpose |
 | --- | --- |
 | `@signal-engine/core` | `Source`/`Interpreter` contracts, `createEngine`, `createRegistry`, Zod schemas, `Cache`/`NoopCache`. Transport-agnostic, no Next.js imports. |
 | `@signal-engine/connectors` | `greenhouse`, `lever`, `ashby`, `techstack`, `firmographicStub`, plus the `jobsInterpreter` (LLM) and `techInterpreter` (deterministic). |
-| `@signal-engine/api` | `/api/analyze` + `/api/health` routes, API-key auth, in-memory rate limit, provider-agnostic LLM client, optional Upstash cache. |
+| root app (`app/` + `lib/`) | `/api/analyze` + `/api/health` routes, API-key auth, in-memory rate limit, provider-agnostic LLM client, optional Upstash cache. |
 
 ---
 
@@ -79,7 +84,7 @@ pnpm guard             # CI invariant guards (no headless browser, no hardcoded 
 Run the API locally:
 
 ```bash
-pnpm --filter @signal-engine/api dev
+pnpm dev
 # then:
 curl -s http://localhost:3000/api/health
 curl -s -X POST http://localhost:3000/api/analyze \
@@ -202,7 +207,7 @@ export const myConnector: Source = {
 ```
 
 2. Export it from `packages/connectors/src/index.ts`.
-3. Register it in `apps/api/lib/engine.ts` (`createRegistry({ sources: [...] })`).
+3. Register it in `lib/engine.ts` (`createRegistry({ sources: [...] })`).
 4. Add a fixture + a parse-success test + an empty/404 test (a Source isn't "done" without them).
 
 If your source produces a new `kind`, add a matching `Interpreter` for that kind. Interpreters
@@ -238,6 +243,17 @@ This repo is intentionally small and sharp. **Built in v1:** core engine, ATS co
 - Auth/billing beyond an API-key check; CRM-specific integrations.
 
 ---
+
+## Deploying to Vercel
+
+The repo root is the Next.js app, so import the GitHub repo into Vercel and deploy
+with defaults — **leave Root Directory as the repository root** (do not set it to a
+subfolder). Vercel auto-detects Next.js (pnpm workspace install is automatic via
+`pnpm-workspace.yaml`) and builds `/`, `/api/health`, and `/api/analyze` as functions.
+
+Set the runtime env vars in Vercel (Settings -> Environment Variables): at minimum
+`SIGNAL_ENGINE_API_KEYS` and an LLM key (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` with
+`LLM_PROVIDER`); optionally `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
 
 ## License
 

@@ -8,6 +8,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/node_modules/**",
       "**/coverage/**",
+      "next-env.d.ts",
     ],
   },
   js.configs.recommended,
